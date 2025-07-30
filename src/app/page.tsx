@@ -1,9 +1,19 @@
+import { HeroSection } from '@/components/sections/hero-section';
+import { ServicesSection } from '@/components/sections/services-section';
+import { CtaSection } from '@/components/sections/cta-section';
+import { AiTipsSection } from '@/components/sections/ai-tips-section';
+import { TestimonialsSection } from '@/components/sections/testimonials-section';
+import { ContactSection } from '@/components/sections/contact-section';
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center animate-in fade-in-0 duration-1000">
-      <h1 className="text-5xl font-bold text-primary tracking-tight">
-        cs-app base text
-      </h1>
-    </main>
+    <div className="flex flex-col">
+      <HeroSection />
+      <ServicesSection />
+      <CtaSection />
+      <AiTipsSection />
+      <TestimonialsSection />
+      <ContactSection />
+    </div>
   );
 }
