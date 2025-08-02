@@ -7,7 +7,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Phone } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { navLinks, siteConfig } from '@/lib/constants';
-import { ThemeToggle } from '@/components/theme-toggle';
+import { ThemeSwitcher } from '@/components/theme-switcher';
 
 export function Header() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -39,7 +39,7 @@ export function Header() {
             <Button asChild className='hidden md:flex text-[20px]'>
                 <Link href="#contact">Start Here</Link>
             </Button>
-            <ThemeToggle />
+            <ThemeSwitcher />
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild className="md:hidden">
                 <Button variant="ghost" size="icon">

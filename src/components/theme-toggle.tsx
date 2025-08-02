@@ -1,9 +1,9 @@
-'use client';
+"use client"
 
-import * as React from 'react';
-import { Moon, Palette, Sun } from 'lucide-react';
-import { useTheme } from 'next-themes';
-import { Button } from '@/components/ui/button';
+import * as React from "react"
+import { Moon, Palette, Sun } from "lucide-react"
+import { useTheme } from "@/components/theme-provider"
+import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,8 +13,8 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Switch } from '@/components/ui/switch';
+} from "@/components/ui/dropdown-menu"
+import { Switch } from "@/components/ui/switch"
 
 const themes = {
   Custom: [
@@ -76,24 +76,7 @@ const themes = {
 };
 
 export function ThemeToggle() {
-  const { theme: mode, setTheme } = useTheme();
-  const [colorTheme, setColorTheme] = React.useState('halloween');
-
-  React.useEffect(() => {
-    const savedTheme = localStorage.getItem('color-theme') || 'halloween';
-    setColorTheme(savedTheme);
-  }, []);
-
-  React.useEffect(() => {
-    document.documentElement.setAttribute('data-theme', colorTheme);
-    localStorage.setItem('color-theme', colorTheme);
-  }, [colorTheme]);
-
-  const handleSetColorTheme = (themeName: string) => {
-    setColorTheme(themeName);
-  };
-  
-  const isDark = mode === 'dark';
+  const { mode, setMode, setColorTheme } = useTheme();
 
   return (
     <DropdownMenu>
@@ -106,31 +89,14 @@ export function ThemeToggle() {
       <DropdownMenuContent align="end">
         <div className="flex items-center justify-between p-2">
           <div className='flex items-center gap-2'>
-            {isDark ? <Moon size={16} /> : <Sun size={16} />}
-            <span>{isDark ? 'Dark' : 'Light'} Mode</span>
+            {mode === 'dark' ? <Moon size={16} /> : <Sun size={16} />}
+            <span>{mode === 'dark' ? 'Dark' : 'Light'} Mode</span>
           </div>
           <Switch
-            checked={isDark}
-            onCheckedChange={(checked) => setTheme(checked ? 'dark' : 'light')}
+            checked={mode === 'dark'}
+            onCheckedChange={(checked) => setMode(checked ? 'dark' : 'light')}
           />
         </div>
-        {Object.entries(themes).map(([category, themeList]) => (
-            <DropdownMenuSub key={category}>
-                <DropdownMenuSubTrigger>
-                    <span>{category}</span>
-                </DropdownMenuSubTrigger>
-                <DropdownMenuPortal>
-                    <DropdownMenuSubContent>
-                    {themeList.map((t) => (
-                        <DropdownMenuItem key={t.name} onClick={() => handleSetColorTheme(t.name)} className="capitalize flex items-center gap-2">
-                        <span style={{ color: t.color }}>{t.symbol}</span>
-                        <span>{t.name === 'light' ? 'Default' : t.name}</span>
-                        </DropdownMenuItem>
-                    ))}
-                    </DropdownMenuSubContent>
-                </DropdownMenuPortal>
-            </DropdownMenuSub>
-        ))}
       </DropdownMenuContent>
     </DropdownMenu>
   );
