@@ -3,8 +3,6 @@ import { siteConfig } from '@/lib/constants';
 import { Mail, MapPin, Phone } from 'lucide-react';
 
 export function ContactSection() {
-  const mapSrc = `https://www.google.com/maps/embed/v1/place?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}&q=${encodeURIComponent(siteConfig.address)}`;
-
   return (
     <section id="contact" className="py-12 md:py-24 bg-secondary">
       <div className="container mx-auto max-w-7xl px-4">
@@ -19,7 +17,7 @@ export function ContactSection() {
         </div>
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            {/* Column 1: Contact Info & Map */}
+            {/* Column 1: Contact Info */}
             <div className="space-y-8">
                 <div>
                 <h3 className="text-2xl font-headline font-bold mb-4">Contact Information</h3>
@@ -41,18 +39,6 @@ export function ContactSection() {
                     <span>{siteConfig.address}</span>
                     </div>
                 </div>
-                </div>
-                <div>
-                    <iframe
-                        src={mapSrc}
-                        width="100%"
-                        height="500"
-                        style={{ border: 0 }}
-                        allowFullScreen={false}
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        className="rounded-lg shadow-md"
-                    ></iframe>
                 </div>
             </div>
             {/* Column 2: Contact Form */}
