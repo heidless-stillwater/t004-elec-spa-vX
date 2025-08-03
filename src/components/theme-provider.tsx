@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { appThemes, type ThemeDefinition, type ThemeMode, type ThemeCategory, defaultTheme } from '@/lib/themes'
+import { cn } from "@/lib/utils"
 
 type ThemeProviderProps = {
   children: React.ReactNode
@@ -131,7 +132,8 @@ export function ThemeProvider({
   }
 
   if (initializing) {
-    return null;
+    // Render a simplified version or nothing to avoid hydration mismatch
+    return <div className={cn('min-h-screen bg-background', defaultMode)}>{children}</div>;
   }
 
   return (

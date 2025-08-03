@@ -1,9 +1,16 @@
 "use client"
 
+<<<<<<< HEAD
 import * as React from "react"
 import { Moon, Palette, Sun } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
 import { Button } from "@/components/ui/button"
+=======
+import * as React from 'react';
+import { Moon, Palette, Sun } from 'lucide-react';
+import { useTheme } from '@/components/theme-provider';
+import { Button } from '@/components/ui/button';
+>>>>>>> v0-0
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,70 +20,36 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
+<<<<<<< HEAD
 } from "@/components/ui/dropdown-menu"
 import { Switch } from "@/components/ui/switch"
+=======
+} from '@/components/ui/dropdown-menu';
+import { Switch } from '@/components/ui/switch';
+import { appThemes, type ThemeCategory } from '@/lib/themes';
+>>>>>>> v0-0
 
-const themes = {
-  Custom: [
-    { name: 'light', color: 'hsl(210 20% 98%)', symbol: '☀️' },
-    { name: 'forest', color: 'hsl(120 60% 30%)', symbol: '🌲' },
-    { name: 'cyberpunk', color: 'hsl(280 100% 60%)', symbol: '🤖' },
-    { name: 'cupcake', color: 'hsl(345 90% 60%)', symbol: '🧁' },
-    { name: 'bumblebee', color: 'hsl(50 100% 60%)', symbol: '🐝' },
-    { name: 'emerald', color: 'hsl(150 70% 40%)', symbol: '💎' },
-    { name: 'corporate', color: 'hsl(220 30% 45%)', symbol: '🏢' },
-    { name: 'synthwave', color: 'hsl(275 100% 65%)', symbol: '🌃' },
-    { name: 'retro', color: 'hsl(40 90% 60%)', symbol: '🕹️' },
-    { name: 'valentine', color: 'hsl(340 90% 60%)', symbol: '❤️' },
-    { name: 'halloween', color: 'hsl(30 100% 55%)', symbol: '🎃' },
-    { name: 'garden', color: 'hsl(120 60% 40%)', symbol: '🌿' },
-    { name: 'aqua', color: 'hsl(190 100% 50%)', symbol: '💧' },
-    { name: 'lofi', color: 'hsl(210 20% 40%)', symbol: '🎵' },
-    { name: 'pastel', color: 'hsl(320 70% 80%)', symbol: '🎨' },
-    { name: 'fantasy', color: 'hsl(270 80% 60%)', symbol: '🦄' },
-    { name: 'wireframe', color: 'hsl(0 0% 50%)', symbol: '📏' },
-    { name: 'black', color: 'hsl(0 0% 0%)', symbol: '🖤' },
-    { name: 'luxury', color: 'hsl(45 90% 60%)', symbol: '🏆' },
-    { name: 'dracula', color: 'hsl(280 80% 70%)', symbol: '🧛' },
-    { name: 'cmyk', color: 'hsl(180 100% 50%)', symbol: '🖨️' },
-    { name: 'autumn', color: 'hsl(30 100% 50%)', symbol: '🍂' },
-    { name: 'business', color: 'hsl(210 50% 35%)', symbol: '💼' },
-    { name: 'acid', color: 'hsl(90 100% 50%)', symbol: '🧪' },
-    { name: 'lemonade', color: 'hsl(60 90% 60%)', symbol: '🍋' },
-    { name: 'night', color: 'hsl(180 80% 60%)', symbol: '🌙' },
-    { name: 'coffee', color: 'hsl(30 40% 40%)', symbol: '☕' },
-    { name: 'winter', color: 'hsl(200 80% 50%)', symbol: '❄️' },
-  ],
-  'Primary Colors': [
-      { name: "red", symbol: "🔴", color: "hsl(0 84% 60%)" },
-      { name: "orange", symbol: "🟠", color: "hsl(25 95% 53%)" },
-      { name: "amber", symbol: "🟡", color: "hsl(45 93% 47%)" },
-      { name: "yellow", symbol: "💛", color: "hsl(53 98% 50%)" },
-      { name: "lime", symbol: "🟢", color: "hsl(84 81% 48%)" },
-      { name: "green", symbol: "💚", color: "hsl(142 76% 36%)" },
-      { name: "emerald", symbol: "❇️", color: "hsl(160 84% 39%)" },
-      { name: "teal", symbol: "💠", color: "hsl(175 84% 39%)" },
-      { name: "cyan", symbol: "🌀", color: "hsl(188 95% 42%)" },
-      { name: "sky", symbol: "☁️", color: "hsl(200 98% 52%)" },
-      { name: "blue", symbol: "🔵", color: "hsl(221 83% 53%)" },
-      { name: "indigo", symbol: "🔷", color: "hsl(240 82% 59%)" },
-      { name: "violet", symbol: "🟣", color: "hsl(262 83% 58%)" },
-      { name: "purple", symbol: "💜", color: "hsl(283 81% 53%)" },
-      { name: "fuchsia", symbol: "💖", color: "hsl(306 95% 53%)" },
-      { name: "pink", symbol: "🌸", color: "hsl(326 90% 59%)" },
-      { name: "rose", symbol: "🌹", color: "hsl(340 91% 56%)" }
-  ],
-  'Greyscale': [
-      { name: "slate", symbol: "⚫", color: "hsl(215 28% 45%)" },
-      { name: "gray", symbol: "🔘", color: "hsl(220 9% 46%)" },
-      { name: "zinc", symbol: "🔗", color: "hsl(240 6% 46%)" },
-      { name: "neutral", symbol: "⚪", color: "hsl(0 0% 45%)" },
-      { name: "stone", symbol: "🗿", color: "hsl(25 6% 46%)" }
-  ]
-};
+
+const categoryLabels: Record<ThemeCategory, string> = {
+  bespokeThemes: 'Bespoke',
+  primaryColorsThemes: 'Primary Colors',
+  daisyUIThemes: 'DaisyUI Themes',
+  greyscaleThemes: 'Greyscale',
+  customThemes: 'Custom',
+}
 
 export function ThemeToggle() {
+<<<<<<< HEAD
   const { mode, setMode, setColorTheme } = useTheme();
+=======
+  const { mode, setMode, colorTheme, setColorTheme, category: activeCategory } = useTheme();
+
+  const handleSetColorTheme = (category: ThemeCategory, themeName: string) => {
+    setColorTheme(category, themeName);
+  };
+  
+  const isDark = mode === 'dark';
+>>>>>>> v0-0
 
   return (
     <DropdownMenu>
@@ -93,10 +66,35 @@ export function ThemeToggle() {
             <span>{mode === 'dark' ? 'Dark' : 'Light'} Mode</span>
           </div>
           <Switch
+<<<<<<< HEAD
             checked={mode === 'dark'}
             onCheckedChange={(checked) => setMode(checked ? 'dark' : 'light')}
           />
         </div>
+=======
+            checked={isDark}
+            onCheckedChange={(checked) => setMode(checked ? 'dark' : 'light')}
+          />
+        </div>
+        {(Object.keys(appThemes) as ThemeCategory[]).map((cat) => (
+          appThemes[cat].length > 0 &&
+          <DropdownMenuSub key={cat}>
+            <DropdownMenuSubTrigger>
+              <span>{categoryLabels[cat]}</span>
+            </DropdownMenuSubTrigger>
+            <DropdownMenuPortal>
+              <DropdownMenuSubContent>
+                {appThemes[cat].map((t) => (
+                  <DropdownMenuItem key={t.name} onClick={() => handleSetColorTheme(cat, t.name)} className="capitalize flex items-center gap-2">
+                    {t.symbol && <span style={{ color: `hsl(${t.swatchColor})` }}>{t.symbol}</span>}
+                    <span>{t.name}</span>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuSubContent>
+            </DropdownMenuPortal>
+          </DropdownMenuSub>
+        ))}
+>>>>>>> v0-0
       </DropdownMenuContent>
     </DropdownMenu>
   );
