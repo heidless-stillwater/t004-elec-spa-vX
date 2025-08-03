@@ -1,6 +1,7 @@
 import { ContactForm } from '@/components/contact-form';
 import { siteConfig } from '@/lib/constants';
 import { Mail, MapPin, Phone } from 'lucide-react';
+import Image from 'next/image';
 
 export function ContactSection() {
   return (
@@ -16,8 +17,8 @@ export function ContactSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          <div className="space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+          <div className="flex flex-col gap-8">
             <div>
               <h3 className="text-2xl font-headline font-bold mb-4">Contact Information</h3>
               <div className="space-y-4 text-lg">
@@ -39,8 +40,17 @@ export function ContactSection() {
                 </div>
               </div>
             </div>
+            <div className="relative w-full h-[500px] rounded-lg overflow-hidden shadow-md">
+                 <Image 
+                    src="https://storage.googleapis.com/heidless_case_studies/c-electrical/contact-5.jpg" 
+                    alt="Contact Image" 
+                    fill 
+                    className="object-cover"
+                    data-ai-hint="electrician team"
+                    />
+            </div>
           </div>
-          <div className="h-full">
+          <div className="flex">
             <ContactForm />
           </div>
         </div>
