@@ -42,7 +42,7 @@ export function ContactSection() {
             </div>
             <div className="relative w-full h-[500px] rounded-lg overflow-hidden shadow-md">
                  <Image 
-                    src="https://storage.googleapis.com/heidless_case_studies/c-electrical/contact-4.webp" 
+                    src="https://storage.googleapis.com/heidless_case_studies/c-electrical/contact-6.png" 
                     alt="Contact Image" 
                     fill 
                     className="object-cover"
