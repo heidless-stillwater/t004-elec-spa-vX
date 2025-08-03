@@ -39,18 +39,6 @@ export function ContactSection() {
                 </div>
               </div>
             </div>
-            <div>
-              <iframe
-                src={`https://www.google.com/maps/embed/v1/place?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}&q=${encodeURIComponent(siteConfig.address)}`}
-                width="100%"
-                height="500"
-                style={{ border: 0 }}
-                allowFullScreen={false}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="rounded-lg shadow-md"
-              ></iframe>
-            </div>
           </div>
           <div className="h-full">
             <ContactForm />
