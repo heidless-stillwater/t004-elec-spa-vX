@@ -16,7 +16,7 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-black/60" />
       <div className="relative container mx-auto px-4 text-center z-10">
         <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">
-          Your PARA <span className="text-accent">Trusted</span> Partner for Electrical <span className="text-accent">Services</span>
+          Your <span className="text-accent">Trusted</span> Partner for Electrical <span className="text-accent">Services</span>
         </h1>
         <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8">
           Providing safe, reliable, and high-quality electrical solutions for homes and businesses.
